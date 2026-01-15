@@ -1,0 +1,113 @@
+import { Job, Application, Payment, Stats } from '@/types';
+
+export const mockJobs: Job[] = [
+  {
+    id: '1',
+    title: 'House Painting - 3 Bedroom Apartment',
+    description: 'Looking for an experienced painter to paint a 3-bedroom apartment. All materials will be provided. Must be reliable and have attention to detail.',
+    payment: 250,
+    deadline: '2024-02-15',
+    status: 'open',
+    providerId: '2',
+    providerName: 'Sarah Provider',
+    category: 'Painting',
+    location: 'Downtown City',
+    createdAt: new Date('2024-01-20'),
+  },
+  {
+    id: '2',
+    title: 'Garden Landscaping Project',
+    description: 'Need help with landscaping a small backyard garden. Includes planting, mulching, and installing a small fence.',
+    payment: 180,
+    deadline: '2024-02-20',
+    status: 'open',
+    providerId: '2',
+    providerName: 'Sarah Provider',
+    category: 'Gardening',
+    location: 'Suburban Area',
+    createdAt: new Date('2024-01-22'),
+  },
+  {
+    id: '3',
+    title: 'Furniture Assembly - IKEA Items',
+    description: 'Several IKEA furniture pieces need assembly: 2 wardrobes, 1 desk, and 4 chairs. Tools will be provided.',
+    payment: 120,
+    deadline: '2024-02-10',
+    status: 'in-progress',
+    providerId: '2',
+    providerName: 'Sarah Provider',
+    workerId: '1',
+    workerName: 'John Worker',
+    category: 'Assembly',
+    location: 'City Center',
+    createdAt: new Date('2024-01-18'),
+  },
+  {
+    id: '4',
+    title: 'Kitchen Plumbing Repair',
+    description: 'Kitchen sink has a slow drain and a small leak under the cabinet. Need a plumber to fix both issues.',
+    payment: 150,
+    deadline: '2024-02-08',
+    status: 'open',
+    providerId: '2',
+    providerName: 'Sarah Provider',
+    category: 'Plumbing',
+    location: 'East Side',
+    createdAt: new Date('2024-01-25'),
+  },
+  {
+    id: '5',
+    title: 'Deep House Cleaning',
+    description: 'Need thorough cleaning of a 2-story house including all rooms, bathrooms, kitchen, and windows.',
+    payment: 200,
+    deadline: '2024-02-12',
+    status: 'open',
+    providerId: '2',
+    providerName: 'Sarah Provider',
+    category: 'Cleaning',
+    location: 'Riverside',
+    createdAt: new Date('2024-01-23'),
+  },
+];
+
+export const mockApplications: Application[] = [
+  {
+    id: '1',
+    jobId: '1',
+    jobTitle: 'House Painting - 3 Bedroom Apartment',
+    workerId: '1',
+    workerName: 'John Worker',
+    status: 'pending',
+    appliedAt: new Date('2024-01-21'),
+    message: 'I have 5 years of experience in residential painting. I can start immediately.',
+  },
+  {
+    id: '2',
+    jobId: '2',
+    jobTitle: 'Garden Landscaping Project',
+    workerId: '1',
+    workerName: 'John Worker',
+    status: 'pending',
+    appliedAt: new Date('2024-01-23'),
+    message: 'I enjoy gardening work and have completed similar projects.',
+  },
+];
+
+export const mockPayments: Payment[] = [
+  {
+    id: '1',
+    jobId: '3',
+    jobTitle: 'Furniture Assembly - IKEA Items',
+    amount: 120,
+    status: 'pending',
+    workerId: '1',
+    providerId: '2',
+  },
+];
+
+export const mockStats: Stats = {
+  jobsCreated: 1247,
+  incomeEarned: 89500,
+  workersSupported: 456,
+  activeJobs: 89,
+};
