@@ -45,9 +45,9 @@ const providerNavItems: NavItem[] = [
 
 const adminNavItems: NavItem[] = [
   { icon: <Home className="h-5 w-5" />, label: 'Dashboard', href: '/dashboard' },
+  { icon: <BarChart3 className="h-5 w-5" />, label: 'Admin Panel', href: '/dashboard/admin' },
   { icon: <Users className="h-5 w-5" />, label: 'Users', href: '/dashboard/users' },
   { icon: <Briefcase className="h-5 w-5" />, label: 'Jobs', href: '/dashboard/jobs' },
-  { icon: <BarChart3 className="h-5 w-5" />, label: 'Statistics', href: '/dashboard/stats' },
   { icon: <Settings className="h-5 w-5" />, label: 'Settings', href: '/dashboard/settings' },
 ];
 

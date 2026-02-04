@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom';
 import { Job } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, Calendar, DollarSign, User } from 'lucide-react';
+import { RatingStars } from '@/components/ui/rating-stars';
+import { MapPin, Calendar, DollarSign, User, Eye } from 'lucide-react';
 
 interface JobCardProps {
   job: Job;
@@ -21,6 +23,17 @@ export function JobCard({ job, onApply, onView, showApply = true, showProvider =
 
   return (
     <div className="bg-card rounded-2xl p-6 shadow-soft border border-border hover:shadow-card transition-all duration-300 group">
+      {/* Job Image */}
+      {job.image && (
+        <div className="relative -mx-6 -mt-6 mb-4 rounded-t-2xl overflow-hidden">
+          <img
+            src={job.image}
+            alt={job.title}
+            className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+      )}
+
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
@@ -59,6 +72,14 @@ export function JobCard({ job, onApply, onView, showApply = true, showProvider =
         )}
       </div>
 
+      {/* Provider Reputation */}
+      {showProvider && job.providerRating && (
+        <div className="flex items-center gap-2 mb-4 p-2 rounded-lg bg-muted/50">
+          <span className="text-sm text-muted-foreground">Provider Rating:</span>
+          <RatingStars rating={job.providerRating} size="sm" showValue={true} />
+        </div>
+      )}
+
       <div className="flex items-center gap-3 pt-4 border-t border-border">
         {showApply && job.status === 'open' && onApply && (
           <Button 
@@ -69,15 +90,16 @@ export function JobCard({ job, onApply, onView, showApply = true, showProvider =
             Apply Now
           </Button>
         )}
-        {onView && (
-          <Button 
-            variant="outline" 
-            className={showApply && job.status === 'open' ? '' : 'flex-1'}
-            onClick={() => onView(job.id)}
-          >
+        <Button 
+          variant="outline" 
+          className={showApply && job.status === 'open' && onApply ? '' : 'flex-1'}
+          asChild
+        >
+          <Link to={`/dashboard/jobs/${job.id}`}>
+            <Eye className="h-4 w-4 mr-1.5" />
             View Details
-          </Button>
-        )}
+          </Link>
+        </Button>
       </div>
     </div>
   );
