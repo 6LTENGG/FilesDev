@@ -1,33 +1,25 @@
 import { useState } from 'react';
- import { useAuth } from '@/context/AuthContext';
 import { DashboardLayout } from '@/components/dashboard/DashboardLayout';
 import { JobCard } from '@/components/dashboard/JobCard';
 import { mockJobs } from '@/data/mockData';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
- import { Search, Filter, X, MapPin } from 'lucide-react';
+import { Search, Filter, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
- const categories = ['All', 'Painting', 'Gardening', 'Assembly', 'Plumbing', 'Cleaning', 'Electrical', 'Moving'];
+const categories = ['All', 'Painting', 'Gardening', 'Assembly', 'Plumbing', 'Cleaning'];
 
 export default function BrowseJobs() {
-   const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-   const [showNearbyOnly, setShowNearbyOnly] = useState(false);
   const { toast } = useToast();
- 
-   const userLocation = user?.location?.toLowerCase() || '';
 
   const filteredJobs = mockJobs.filter(job => {
     const matchesSearch = job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          job.description.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === 'All' || job.category === selectedCategory;
-     const matchesLocation = !showNearbyOnly || 
-       job.location.toLowerCase().includes(userLocation) ||
-       userLocation.includes(job.location.toLowerCase());
-     return job.status === 'open' && matchesSearch && matchesCategory && matchesLocation;
+    return job.status === 'open' && matchesSearch && matchesCategory;
   });
 
   const handleApply = (jobId: string) => {
@@ -81,20 +73,6 @@ export default function BrowseJobs() {
 
           {/* Category Filters */}
           <div className="flex flex-wrap gap-2 mt-4">
-             {/* Nearby filter */}
-             {userLocation && (
-               <button
-                 onClick={() => setShowNearbyOnly(!showNearbyOnly)}
-                 className={`px-4 py-2 rounded-lg font-medium text-sm transition-all flex items-center gap-1.5 ${
-                   showNearbyOnly
-                     ? 'bg-success text-success-foreground'
-                     : 'bg-muted text-muted-foreground hover:bg-muted/80'
-                 }`}
-               >
-                 <MapPin className="h-4 w-4" />
-                 Nearby
-               </button>
-             )}
             {categories.map(category => (
               <button
                 key={category}

@@ -7,8 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { RatingStars } from '@/components/ui/rating-stars';
 import { RatingModal } from '@/components/rating/RatingModal';
- import { mockApplications, mockJobs, mockUsers } from '@/data/mockData';
- import { WorkerProfileCard } from '@/components/applications/WorkerProfileCard';
+import { mockApplications, mockJobs } from '@/data/mockData';
 import { useToast } from '@/hooks/use-toast';
 import {
   FileText,
@@ -20,14 +19,11 @@ import {
   DollarSign,
   Star,
   User,
-   ChevronDown,
-   ChevronUp,
 } from 'lucide-react';
 
 export default function Applications() {
   const { user } = useAuth();
   const { toast } = useToast();
-   const [expandedProfiles, setExpandedProfiles] = useState<Record<string, boolean>>({});
   const [ratingModal, setRatingModal] = useState<{
     open: boolean;
     workerName: string;
@@ -86,17 +82,6 @@ export default function Applications() {
     });
     setRatingModal(null);
   };
- 
-   const toggleProfile = (applicationId: string) => {
-     setExpandedProfiles(prev => ({
-       ...prev,
-       [applicationId]: !prev[applicationId],
-     }));
-   };
- 
-   const getWorkerProfile = (workerId: string) => {
-     return mockUsers.find(u => u.id === workerId);
-   };
 
   return (
     <DashboardLayout>
@@ -250,19 +235,6 @@ export default function Applications() {
 
                           {isProvider && application.status === 'pending' && (
                             <>
-                               <Button
-                                 variant="outline"
-                                 size="sm"
-                                 onClick={() => toggleProfile(application.id)}
-                               >
-                                 <User className="h-4 w-4 mr-1.5" />
-                                 View Profile
-                                 {expandedProfiles[application.id] ? (
-                                   <ChevronUp className="h-4 w-4 ml-1" />
-                                 ) : (
-                                   <ChevronDown className="h-4 w-4 ml-1" />
-                                 )}
-                               </Button>
                               <Button
                                 size="sm"
                                 onClick={() => handleAccept(application.id)}
@@ -302,21 +274,6 @@ export default function Applications() {
                           )}
                         </div>
                       </div>
-                       {/* Expanded Worker Profile */}
-                       {isProvider && expandedProfiles[application.id] && (
-                         <div className="mt-4 pt-4 border-t border-border">
-                           {(() => {
-                             const workerProfile = getWorkerProfile(application.workerId);
-                             return workerProfile ? (
-                               <WorkerProfileCard worker={workerProfile} />
-                             ) : (
-                               <p className="text-sm text-muted-foreground">
-                                 Worker profile not available
-                               </p>
-                             );
-                           })()}
-                         </div>
-                       )}
                     </div>
                   );
                 })}

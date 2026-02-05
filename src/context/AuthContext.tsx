@@ -6,12 +6,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isFirstTime: boolean;
   login: (email: string, password: string) => Promise<void>;
-   register: (name: string, email: string, password: string, role: UserRole, profileData?: {
-     bio: string;
-     location: string;
-     phone: string;
-     skills: string[];
-   }) => Promise<void>;
+  register: (name: string, email: string, password: string, role: UserRole) => Promise<void>;
   logout: () => void;
   completeWalkthrough: () => void;
 }
@@ -67,12 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-   const register = useCallback(async (name: string, email: string, password: string, role: UserRole, profileData?: {
-     bio: string;
-     location: string;
-     phone: string;
-     skills: string[];
-   }) => {
+  const register = useCallback(async (name: string, email: string, password: string, role: UserRole) => {
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 800));
     
@@ -85,10 +75,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       name,
       email,
       role,
-       bio: profileData?.bio,
-       location: profileData?.location,
-       phone: profileData?.phone,
-       skills: profileData?.skills,
       createdAt: new Date(),
     };
 
