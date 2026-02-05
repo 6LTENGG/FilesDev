@@ -5,13 +5,24 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Loader2, ArrowLeft, CheckCircle } from 'lucide-react';
+ import { Loader2, ArrowLeft, CheckCircle, ImagePlus, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-const categories = ['Painting', 'Gardening', 'Assembly', 'Plumbing', 'Cleaning', 'Moving', 'Other'];
+ const categories = ['Painting', 'Gardening', 'Assembly', 'Plumbing', 'Cleaning', 'Moving', 'Electrical', 'Other'];
+ 
+ const sampleImages = [
+   'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400',
+   'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400',
+   'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400',
+   'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400',
+   'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400',
+   'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400',
+ ];
 
 export default function PostJob() {
   const [isLoading, setIsLoading] = useState(false);
+   const [selectedImage, setSelectedImage] = useState<string>('');
+   const [showImagePicker, setShowImagePicker] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -159,6 +170,63 @@ export default function PostJob() {
                   />
                 </div>
               </div>
+ 
+             {/* Job Image */}
+             <div className="space-y-2">
+               <Label>Job Image (Optional)</Label>
+               <p className="text-xs text-muted-foreground mb-2">
+                 Add an image to help workers understand the job better
+               </p>
+               
+               {selectedImage ? (
+                 <div className="relative w-full h-48 rounded-lg overflow-hidden border border-border">
+                   <img
+                     src={selectedImage}
+                     alt="Job preview"
+                     className="w-full h-full object-cover"
+                   />
+                   <button
+                     type="button"
+                     onClick={() => setSelectedImage('')}
+                     className="absolute top-2 right-2 h-8 w-8 rounded-full bg-background/80 flex items-center justify-center hover:bg-background transition-colors"
+                   >
+                     <X className="h-4 w-4" />
+                   </button>
+                 </div>
+               ) : (
+                 <button
+                   type="button"
+                   onClick={() => setShowImagePicker(!showImagePicker)}
+                   className="w-full h-32 rounded-lg border-2 border-dashed border-border hover:border-secondary transition-colors flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-foreground"
+                 >
+                   <ImagePlus className="h-8 w-8" />
+                   <span className="text-sm">Click to select an image</span>
+                 </button>
+               )}
+ 
+               {/* Image Picker Grid */}
+               {showImagePicker && !selectedImage && (
+                 <div className="grid grid-cols-3 gap-2 mt-3">
+                   {sampleImages.map((img, index) => (
+                     <button
+                       key={index}
+                       type="button"
+                       onClick={() => {
+                         setSelectedImage(img);
+                         setShowImagePicker(false);
+                       }}
+                       className="aspect-video rounded-lg overflow-hidden border-2 border-transparent hover:border-secondary transition-colors"
+                     >
+                       <img
+                         src={img}
+                         alt={`Sample ${index + 1}`}
+                         className="w-full h-full object-cover"
+                       />
+                     </button>
+                   ))}
+                 </div>
+               )}
+             </div>
             </div>
           </div>
 
