@@ -14,16 +14,302 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      applications: {
+        Row: {
+          applied_at: string
+          id: string
+          job_id: string
+          job_title: string
+          message: string | null
+          status: Database["public"]["Enums"]["application_status"]
+          worker_id: string
+          worker_name: string
+          worker_rating: number | null
+        }
+        Insert: {
+          applied_at?: string
+          id?: string
+          job_id: string
+          job_title: string
+          message?: string | null
+          status?: Database["public"]["Enums"]["application_status"]
+          worker_id: string
+          worker_name: string
+          worker_rating?: number | null
+        }
+        Update: {
+          applied_at?: string
+          id?: string
+          job_id?: string
+          job_title?: string
+          message?: string | null
+          status?: Database["public"]["Enums"]["application_status"]
+          worker_id?: string
+          worker_name?: string
+          worker_rating?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          category: string
+          created_at: string
+          deadline: string
+          description: string
+          id: string
+          image: string | null
+          location: string
+          payment: number
+          provider_id: string
+          provider_name: string
+          provider_rating: number | null
+          status: Database["public"]["Enums"]["job_status"]
+          title: string
+          updated_at: string
+          worker_id: string | null
+          worker_name: string | null
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          deadline: string
+          description: string
+          id?: string
+          image?: string | null
+          location: string
+          payment: number
+          provider_id: string
+          provider_name: string
+          provider_rating?: number | null
+          status?: Database["public"]["Enums"]["job_status"]
+          title: string
+          updated_at?: string
+          worker_id?: string | null
+          worker_name?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          deadline?: string
+          description?: string
+          id?: string
+          image?: string | null
+          location?: string
+          payment?: number
+          provider_id?: string
+          provider_name?: string
+          provider_rating?: number | null
+          status?: Database["public"]["Enums"]["job_status"]
+          title?: string
+          updated_at?: string
+          worker_id?: string | null
+          worker_name?: string | null
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          id: string
+          job_id: string
+          job_title: string
+          paid_at: string | null
+          provider_id: string
+          status: Database["public"]["Enums"]["payment_status"]
+          worker_id: string
+        }
+        Insert: {
+          amount: number
+          id?: string
+          job_id: string
+          job_title: string
+          paid_at?: string | null
+          provider_id: string
+          status?: Database["public"]["Enums"]["payment_status"]
+          worker_id: string
+        }
+        Update: {
+          amount?: number
+          id?: string
+          job_id?: string
+          job_title?: string
+          paid_at?: string | null
+          provider_id?: string
+          status?: Database["public"]["Enums"]["payment_status"]
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar: string | null
+          bio: string | null
+          created_at: string
+          email: string
+          id: string
+          location: string | null
+          name: string
+          phone: string | null
+          rating: number | null
+          skills: string[] | null
+          total_ratings: number | null
+          updated_at: string
+        }
+        Insert: {
+          avatar?: string | null
+          bio?: string | null
+          created_at?: string
+          email: string
+          id: string
+          location?: string | null
+          name: string
+          phone?: string | null
+          rating?: number | null
+          skills?: string[] | null
+          total_ratings?: number | null
+          updated_at?: string
+        }
+        Update: {
+          avatar?: string | null
+          bio?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          location?: string | null
+          name?: string
+          phone?: string | null
+          rating?: number | null
+          skills?: string[] | null
+          total_ratings?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ratings: {
+        Row: {
+          comment: string | null
+          created_at: string
+          from_user_id: string
+          id: string
+          job_id: string
+          rating: number
+          to_user_id: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          from_user_id: string
+          id?: string
+          job_id: string
+          rating: number
+          to_user_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          from_user_id?: string
+          id?: string
+          job_id?: string
+          rating?: number
+          to_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ratings_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reports: {
+        Row: {
+          created_at: string
+          id: string
+          reason: string
+          reported_by: string
+          status: Database["public"]["Enums"]["report_status"]
+          target_id: string
+          target_type: Database["public"]["Enums"]["report_target_type"]
+          type: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reason: string
+          reported_by: string
+          status?: Database["public"]["Enums"]["report_status"]
+          target_id: string
+          target_type: Database["public"]["Enums"]["report_target_type"]
+          type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reason?: string
+          reported_by?: string
+          status?: Database["public"]["Enums"]["report_status"]
+          target_id?: string
+          target_type?: Database["public"]["Enums"]["report_target_type"]
+          type?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "worker" | "provider" | "admin"
+      application_status: "pending" | "accepted" | "rejected"
+      job_status: "open" | "in-progress" | "completed" | "cancelled"
+      payment_status: "pending" | "completed"
+      report_status: "pending" | "resolved" | "dismissed"
+      report_target_type: "job" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +436,13 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["worker", "provider", "admin"],
+      application_status: ["pending", "accepted", "rejected"],
+      job_status: ["open", "in-progress", "completed", "cancelled"],
+      payment_status: ["pending", "completed"],
+      report_status: ["pending", "resolved", "dismissed"],
+      report_target_type: ["job", "user"],
+    },
   },
 } as const
